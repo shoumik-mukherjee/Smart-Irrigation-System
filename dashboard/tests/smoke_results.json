@@ -1,0 +1,296 @@
+{
+  "when": "2026-12-18T05:21:48.060Z",
+  "results": [
+    {
+      "name": "page loads, app object exists",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "offline: no external URLs requested",
+      "ok": true,
+      "detail": "all local"
+    },
+    {
+      "name": "fonts loaded (Fraunces + Figtree)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "WebGL renderer created",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "simulator ran at 600x",
+      "ok": true,
+      "detail": "2.2 simulated hours in 12 s"
+    },
+    {
+      "name": "sim: auto watering only below 30 % and never 12:00-14:00",
+      "ok": true,
+      "detail": "1 waterings, 0 violations"
+    },
+    {
+      "name": "sim: every run stopped at <= 3000 ms",
+      "ok": true,
+      "detail": "1 stops checked"
+    },
+    {
+      "name": "sim: SOAKING state reached after watering",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "sim: BLOCKED_TIME state reached at 12:00",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "sim: stops at the 10 % tank reserve, then TANK_LOW",
+      "ok": true,
+      "detail": "tank_left 99.6 mL, state TANK_LOW"
+    },
+    {
+      "name": "motion: cards and graphs set up for scroll reveal",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "motion: header shrinks on scroll and returns at the top",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "motion: only transform/opacity are animated in the CSS (plus SVG flow dashes)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "motion: prefers-reduced-motion shows everything with no animation",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "motion: flowchart particles paused under reduced motion",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "navigation: indicator sits under the selected tab",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "connection pill: SIMULATION on Simulate, not connected on Live",
+      "ok": true,
+      "detail": "sim / Simulation - not real data | off / Board not connected"
+    },
+    {
+      "name": "flowchart: IDLE path lit (soil not below 30 %)",
+      "ok": true,
+      "detail": "{\"active\":\"idle\",\"state\":\"IDLE\",\"pump\":0,\"edges\":\"e_read,e_esp,e_m_no,e_t_yes,e_b_no,e_s_no,e_idle\",\"src\":\"following SIMULATION\"}"
+    },
+    {
+      "name": "flowchart: dry soil -> MOSFET ON -> pump waters",
+      "ok": true,
+      "detail": "{\"active\":\"pump\",\"state\":\"WATERING\",\"pump\":1,\"edges\":\"e_read,e_esp,e_m_no,e_t_yes,e_b_no,e_s_yes,e_mos,e_pump\",\"src\":\"following SIMULATION\"}"
+    },
+    {
+      "name": "flowchart: 12:00-14:00 -> BLOCKED_TIME branch",
+      "ok": true,
+      "detail": "{\"active\":\"blocked\",\"state\":\"BLOCKED_TIME\",\"pump\":0,\"edges\":\"e_read,e_esp,e_m_no,e_t_yes,e_b_yes,e_bus\",\"src\":\"following SIMULATION\"}"
+    },
+    {
+      "name": "flowchart: M,OFF -> hold branch",
+      "ok": true,
+      "detail": "{\"active\":\"hold\",\"state\":\"IDLE\",\"pump\":0,\"edges\":\"e_read,e_esp,e_m_off,e_bus,e_bus_h\",\"src\":\"following SIMULATION\"}"
+    },
+    {
+      "name": "presentation mode: P opens full-screen twin with key cards and state",
+      "ok": true,
+      "detail": "{\"open\":true,\"canvas\":true,\"cards\":4,\"state\":\"Waiting - soil moist enough\",\"src\":\"SIMULATION - not real data\"}"
+    },
+    {
+      "name": "1366x768 presentation: no overlapping or clipped text",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "name": "1920x1080 presentation: no overlapping or clipped text",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "name": "presentation mode: Esc closes it and the twin returns to the tab",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "1366x768 simulate: no horizontal overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "1366x768 simulate: no overlapping, clipped or crossed text",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "name": "1366x768 live: no horizontal overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "1366x768 live: no overlapping, clipped or crossed text",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "name": "1366x768 history: no horizontal overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "1366x768 history: no overlapping, clipped or crossed text",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "name": "1366x768 settings: no horizontal overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "1366x768 settings: no overlapping, clipped or crossed text",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "name": "1366x768 events: no horizontal overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "1366x768 events: no overlapping, clipped or crossed text",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "name": "1366x768 how: no horizontal overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "1366x768 how: no overlapping, clipped or crossed text",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "name": "1920x1080 simulate: no horizontal overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "1920x1080 simulate: no overlapping, clipped or crossed text",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "name": "1920x1080 live: no horizontal overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "1920x1080 live: no overlapping, clipped or crossed text",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "name": "1920x1080 history: no horizontal overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "1920x1080 history: no overlapping, clipped or crossed text",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "name": "1920x1080 settings: no horizontal overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "1920x1080 settings: no overlapping, clipped or crossed text",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "name": "1920x1080 events: no horizontal overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "1920x1080 events: no overlapping, clipped or crossed text",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "name": "1920x1080 how: no horizontal overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "1920x1080 how: no overlapping, clipped or crossed text",
+      "ok": true,
+      "detail": "clean"
+    },
+    {
+      "name": "replay: every CSV row of test_log.csv went through Live",
+      "ok": true,
+      "detail": "242 / 242 rows"
+    },
+    {
+      "name": "replay: clearly labelled REPLAY",
+      "ok": true,
+      "detail": "REPLAY"
+    },
+    {
+      "name": "replay: cards show the last row",
+      "ok": true,
+      "detail": "0.0%"
+    },
+    {
+      "name": "replay: events detected (4 waterings, 12-2 pm block)",
+      "ok": true,
+      "detail": "4 watering starts, 2 block events [36@11 10:00:09 auto - moisture 13; 42@94 10:01:32 auto - moisture 0.; 51@171 12:00:58 manual (M,ON) - ma; 60@234 14:01:03 auto - moisture 0.]"
+    },
+    {
+      "name": "\"Download log\" text has the firmware header and the same rows",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "history: summary matches the log (waterings, ON time, water)",
+      "ok": true,
+      "detail": "Waterings=4 | Total pump ON=10.4s | Water used=93.6mL | Moisture min=0.0% | Moisture max=94.2% | Moisture avg=28.0% | Duration=4.0min | Tank left=1000mL"
+    },
+    {
+      "name": "history: time-range selector zooms every graph; light overlaid on moisture",
+      "ok": true,
+      "detail": "{\"min\":2,\"max\":6,\"sets\":2,\"y2\":true,\"info\":\"2.0 - 6.0 min of 4.0 min\"}"
+    },
+    {
+      "name": "history: graph exports as PNG",
+      "ok": true,
+      "detail": "35910 bytes (base64)"
+    },
+    {
+      "name": "no console errors or warnings",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "consoleErrors": []
+}

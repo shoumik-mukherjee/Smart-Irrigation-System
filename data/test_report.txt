@@ -1,0 +1,20 @@
+TEST REPORT
+====================================================================================================
+a. S -> status                        PASS  # STATUS mode=AUTO state=IDLE clock=unset flow=9.00 mL/s tank_size=1000 mL tank_left=730.0 mL
+b. T,10:00:00 -> clock                PASS  clock 10:00:00 -> 10:00:01 (advancing)
+c. M,OFF                              PASS  mode=MANUAL_OFF pump=0
+d. flow calibration                   PASS  skipped F/Q: saved flow rate 9.00 mL/s reported by S
+e. K,1000 + R                         PASS  tank_left_ml = 1000.0 (R sets tank_left = tank size)
+f. A -> AUTO                          PASS  mode=AUTO state=IDLE pump=0
+g. probe in AIR -> auto watering      FAIL  pump OFF after 3000 ms (per-watering limit); pump=1 in 3 CSV rows; then SOAKING; water_round_ml=27.0 tank_left_ml=973.0; pump ran (you): n (watering started before Enter - probe was already dry)
+h. probe in WATER -> IDLE after soak  PASS  state IDLE, pump 0, moisture 87.5%
+i. 12:00-14:00 block                  PASS  BLOCKED_TIME from 12:00:43 for 15 s with pump 0 (SOAKING shown first: a watering just before 12:00 was finishing its 60 s soak)
+j. M,ON inside block                  PASS  pump 1 at clock 12:00:59 (state before: BLOCKED_TIME); pump OFF after 3000 ms (per-watering limit)
+k. T,14:00:05 + A -> auto allowed     PASS  states after A: SOAKING (no BLOCKED_TIME); auto watering started at 14:01:04
+l. final M,OFF                        PASS  mode=MANUAL_OFF pump=0
+----------------------------------------------------------------------------------------------------
+11/12 steps passed
+Flow rate          : 9.00 mL/s - saved in ESP32 flash (F/Q skipped)
+tank_left after R  : 1000.0 mL (step e)
+Last tank_left_ml  : 1000.0 mL (after final R: 1000.0 mL)
+Log                : test_log.csv
