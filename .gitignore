@@ -1,0 +1,32 @@
+# --- excluded on purpose ---
+real_test_75_*
+*_run1_stopped*
+OVERNIGHT_SUMMARY.md
+Smart Irrigation System PBL Report.docx
+Smart Irrigation System PBL Poster.pptx
+
+# Office lock files, Python, Node
+~$*
+__pycache__/
+*.pyc
+node_modules/
+
+# scratch / temporary files
+*.tmp
+*.bak
+*.log
+smoke_tmp.txt
+log.csv
+
+# generated test outputs (re-created by every run)
+dashboard/tests/screens/
+dashboard/tests/replay_download_check.csv
+dashboard/tests/fps_headless.json
+
+# not part of this repository (local working material)
+KiCad Schematic/
+Smart_Irrigation_Code/
+dashboard_ref_setup.png
+dashboard_ref_style.png
+/measured_moisture.png
+dashboard/tests/smoke_output.txt
