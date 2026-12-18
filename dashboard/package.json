@@ -1,0 +1,1 @@
+{ "private": true, "type": "module", "description": "Dev-only: lets Node run tests/*.mjs against js/ modules. No dependencies." }

@@ -1,0 +1,9 @@
+Offline copies of third-party files (downloaded once with `npm pack`; nothing is loaded from the internet at runtime).
+
+three.js     0.170.0  MIT      three/three.module.min.js, three/addons/OrbitControls.js, three/addons/RoomEnvironment.js
+Chart.js     4.4.7    MIT      chartjs/chart.umd.js
+Lucide       0.469.0  ISC      lucide/lucide.min.js
+Fraunces     5.1.1    OFL-1.1  fonts/fraunces-latin-{500,600,700}-normal.woff2  (@fontsource/fraunces)
+Figtree      5.1.1    OFL-1.1  fonts/figtree-latin-{400,500,600,700}-normal.woff2 (@fontsource/figtree)
+
+Licence texts are next to each file.

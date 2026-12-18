@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Smart Irrigation Dashboard</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/tabs.css">
+  <link rel="stylesheet" href="css/polish.css">
+  <script src="vendor/chartjs/chart.umd.js"></script>
+  <script src="vendor/lucide/lucide.min.js"></script>
+  <script type="importmap">
+    { "imports": { "three": "./vendor/three/three.module.min.js", "three/addons/": "./vendor/three/addons/" } }
+  </script>
+</head>
+<body>
+  <header class="app-head">
+    <div class="brand">
+      <span class="badge-circle sage lg"><i data-icon="sprout" data-size="22"></i></span>
+      <div>
+        <h1>Smart Irrigation</h1>
+        <p>ESP32 soil-moisture controller - dashboard</p>
+      </div>
+    </div>
+    <nav class="tabs" role="tablist" aria-label="Dashboard sections">
+      <span class="tab-ind" aria-hidden="true"></span>
+      <button role="tab" data-tab="simulate"><i data-icon="flask-conical" data-size="18"></i><span>Simulate</span></button>
+      <button role="tab" data-tab="live"><i data-icon="activity" data-size="18"></i><span>Live</span></button>
+      <button role="tab" data-tab="history"><i data-icon="history" data-size="18"></i><span>History &amp; Export</span></button>
+      <button role="tab" data-tab="settings"><i data-icon="sliders-horizontal" data-size="18"></i><span>Settings</span></button>
+      <button role="tab" data-tab="events"><i data-icon="bell" data-size="18"></i><span>Events &amp; Alerts</span><b class="count" id="alertCount" hidden>0</b></button>
+      <button role="tab" data-tab="how"><i data-icon="workflow" data-size="18"></i><span>How it works</span></button>
+    </nav>
+    <div class="head-tools">
+      <div class="conn-pill" id="connPill" data-state="off" title="Data source and board connection">
+        <span class="dot"></span><span class="txt">Board not connected</span>
+      </div>
+      <button class="btn icon-only head-btn" id="btnPresent" title="Presentation mode (P) - full-screen 3D view with the key readings"><i data-icon="presentation" data-size="18"></i></button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============================================================ SIMULATE -->
+    <section class="tab" id="tab-simulate" data-tab="simulate" hidden>
+      <div class="tab-head">
+        <div>
+          <h2>Simulate</h2>
+          <p class="lead">The firmware's control logic running in the browser. Nothing here comes from the board.</p>
+        </div>
+        <span class="source-badge sim"><i data-icon="flask-conical" data-size="16"></i>SIMULATION</span>
+      </div>
+
+      <div class="stage-grid">
+        <div class="paper stage">
+          <div class="twin-host" id="simTwin"></div>
+          <div class="stage-overlay">
+            <span class="source-badge sim small">SIMULATION - not real data</span>
+            <div class="stage-tools">
+              <span class="chip glass" id="simTwinInfo"></span>
+              <div class="views glass" role="group" aria-label="3D views">
+                <button class="btn icon-only ghost" data-action="reset-view" data-view="home" title="Reset 3D view (whole bench)"><i data-icon="rotate-ccw" data-size="17"></i></button>
+                <button class="btn icon-only ghost" data-view="tank" title="View: tank and pump"><i data-icon="glass-water" data-size="17"></i></button>
+                <button class="btn icon-only ghost" data-view="pot" title="View: pot, plant and probe"><i data-icon="sprout" data-size="17"></i></button>
+                <button class="btn icon-only ghost" data-view="electronics" title="View: ESP32 and MOSFET module"><i data-icon="cpu" data-size="17"></i></button>
+                <button class="btn icon-only ghost" data-view="top" title="View: from above"><i data-icon="scan" data-size="17"></i></button>
+              </div>
+            </div>
+          </div>
+          <div class="stage-legend glass"><span class="sw water"></span>water moves only while the pump is ON <span class="sep"></span> drag to rotate, scroll to zoom</div>
+        </div>
+
+        <div class="side">
+          <div class="cards" id="simCards"></div>
+
+          <div class="paper panel">
+            <h3><i data-icon="timer" data-size="18"></i>Run <span class="run-state" id="simRunState" data-on="1"><span class="dot"></span><span class="txt">Running</span></span></h3>
+            <div class="run-row">
+              <button class="btn primary run-btn" id="simPlay" title="Run or pause the simulator"><i data-icon="pause" data-size="18"></i><span>Pause</span></button>
+              <button class="btn" id="simReset" title="Start again at 42 % moisture, 09:00"><i data-icon="rotate-ccw" data-size="18"></i><span>Reset</span></button>
+              <label class="speed">
+                <span>Speed <b id="simSpeedVal" class="speed-val">60x</b><small id="simSpeedSub">1 simulated min per second</small></span>
+                <input type="range" id="simSpeed" min="0" max="100" value="64" aria-label="Simulation speed" title="Simulation speed, 1x to 600x">
+                <span class="speed-ticks" aria-hidden="true"><button type="button" data-speed="1" style="left:0%" title="Set speed to 1x">1x</button><button type="button" data-speed="10" style="left:36%" title="Set speed to 10x">10x</button><button type="button" data-speed="60" style="left:64%" title="Set speed to 60x">60x</button><button type="button" data-speed="600" style="left:100%" title="Set speed to 600x">600x</button></span>
+              </label>
+            </div>
+            <p class="hint" id="simRunMsg">Soil dries on its own (faster in bright light). 600x = 10 simulated minutes per second.</p>
+          </div>
+
+          <div class="paper panel">
+            <h3><i data-icon="sliders-horizontal" data-size="18"></i>Conditions</h3>
+            <label class="slider"><span>Soil moisture <b id="simMoistVal">--</b></span><input type="range" id="simMoist" min="0" max="100" step="1"></label>
+            <label class="slider"><span>Time of day <b id="simTimeVal">--</b></span><input type="range" id="simTime" min="0" max="1439" step="1"></label>
+            <div class="timeline-mini" aria-hidden="true"><span class="blk" style="left:50%;width:8.333%"></span><span class="lbl" style="left:50%">12:00</span><span class="lbl" style="left:58.333%">14:00</span></div>
+            <label class="slider"><span>Light (LDR) <b id="simLightVal">--</b></span><input type="range" id="simLight" min="0" max="100" step="1"></label>
+          </div>
+
+          <div class="paper panel">
+            <h3><i data-icon="hand" data-size="18"></i>Pump control <small>same commands as the board</small></h3>
+            <div class="btn-row">
+              <button class="btn water" data-sim-cmd="M,ON"><i data-icon="droplets" data-size="18"></i><span>Pump ON</span></button>
+              <button class="btn" data-sim-cmd="M,OFF"><i data-icon="power-off" data-size="18"></i><span>OFF / hold</span></button>
+              <button class="btn" data-sim-cmd="A"><i data-icon="bot" data-size="18"></i><span>AUTO</span></button>
+              <button class="btn" data-sim-cmd="R"><i data-icon="glass-water" data-size="18"></i><span>Refill tank</span></button>
+            </div>
+            <p class="reply" id="simReply">Commands answer here, exactly as the firmware would.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="chart-grid">
+        <figure class="paper chart-card wide">
+          <figcaption><span><i data-icon="droplets" data-size="18"></i>Simulated soil moisture</span><small id="simChartInfo"></small></figcaption>
+          <div class="chart-box"><canvas id="simMoistChart"></canvas></div>
+        </figure>
+        <figure class="paper chart-card">
+          <figcaption><span><i data-icon="sun" data-size="18"></i>Simulated light (LDR raw)</span></figcaption>
+          <div class="chart-box"><canvas id="simLightChart"></canvas></div>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============================================================ LIVE -->
+    <section class="tab" id="tab-live" data-tab="live" hidden>
+      <div class="tab-head">
+        <div>
+          <h2>Live</h2>
+          <p class="lead">Real data from the ESP32 over USB (Web Serial, 115200 baud), or a saved log replayed.</p>
+        </div>
+        <span class="source-badge" id="liveBadge"><i data-icon="unplug" data-size="16"></i>NOT CONNECTED</span>
+      </div>
+
+      <div class="paper conn-bar">
+        <div class="seg" role="radiogroup" aria-label="Data source">
+          <button class="seg-btn active" data-src="usb"><i data-icon="usb" data-size="18"></i>USB board</button>
+          <button class="seg-btn" data-src="replay"><i data-icon="film" data-size="18"></i>Replay a log</button>
+        </div>
+        <div class="src-usb">
+          <button class="btn primary" id="btnConnect"><i data-icon="plug" data-size="18"></i><span>Connect</span></button>
+          <div class="conn-info"><b id="connState">Not connected</b><small id="connPort">Click Connect and choose "Silicon Labs CP210x" (the ESP32 USB port).</small></div>
+        </div>
+        <div class="src-replay" hidden>
+          <span class="source-badge replay small">REPLAY</span>
+          <button class="btn" id="btnSample"><i data-icon="file-text" data-size="18"></i><span>test_log.csv</span></button>
+          <label class="btn"><i data-icon="file-up" data-size="18"></i><span>Open log...</span><input type="file" id="replayFile" accept=".csv,.txt" hidden></label>
+          <button class="btn icon-only" id="replayPlay" title="Play / pause" disabled><i data-icon="play" data-size="18"></i></button>
+          <select id="replaySpeed" aria-label="Replay speed"><option value="1">1x</option><option value="5">5x</option><option value="20" selected>20x</option><option value="60">60x</option><option value="300">300x</option></select>
+          <div class="progress"><span id="replayBar"></span></div>
+          <small id="replayInfo">No log loaded</small>
+        </div>
+        <div class="rec">
+          <small id="recInfo">0 lines recorded</small>
+          <button class="btn" id="btnDownload" disabled><i data-icon="download" data-size="18"></i><span>Download log</span></button>
+        </div>
+      </div>
+
+      <div class="stage-grid">
+        <div class="paper stage">
+          <div class="twin-host" id="liveTwin"></div>
+          <div class="empty-state" id="liveEmpty">
+            <span class="badge-circle slate lg"><i data-icon="cable" data-size="24"></i></span>
+            <h3>No data yet</h3>
+            <p>Plug the ESP32 into this laptop, click <b>Connect</b> and pick the CP210x port. The laptop time is sent to the board automatically.</p>
+            <p>No board? Choose <b>Replay a log</b> and play <b>test_log.csv</b>.</p>
+          </div>
+          <div class="stage-overlay">
+            <span class="source-badge small" id="liveStageBadge">LIVE</span>
+            <div class="stage-tools">
+              <span class="chip glass" id="liveTwinInfo"></span>
+              <div class="views glass" role="group" aria-label="3D views">
+                <button class="btn icon-only ghost" data-action="reset-view" data-view="home" title="Reset 3D view (whole bench)"><i data-icon="rotate-ccw" data-size="17"></i></button>
+                <button class="btn icon-only ghost" data-view="tank" title="View: tank and pump"><i data-icon="glass-water" data-size="17"></i></button>
+                <button class="btn icon-only ghost" data-view="pot" title="View: pot, plant and probe"><i data-icon="sprout" data-size="17"></i></button>
+                <button class="btn icon-only ghost" data-view="electronics" title="View: ESP32 and MOSFET module"><i data-icon="cpu" data-size="17"></i></button>
+                <button class="btn icon-only ghost" data-view="top" title="View: from above"><i data-icon="scan" data-size="17"></i></button>
+              </div>
+            </div>
+          </div>
+          <div class="stage-legend glass"><span class="sw water"></span>water moves only while the board reports pump = 1</div>
+        </div>
+        <div class="side">
+          <div class="cards" id="liveCards"></div>
+          <div class="paper panel">
+            <h3><i data-icon="hand" data-size="18"></i>Manual override <small>firmware commands</small></h3>
+            <div class="btn-row">
+              <button class="btn water" data-live-cmd="M,ON" title="M,ON - one limited watering (max 3 s), works 12:00-14:00 too"><i data-icon="droplets" data-size="18"></i><span>Pump ON</span></button>
+              <button class="btn" data-live-cmd="M,OFF" title="M,OFF - pump off and held off until AUTO"><i data-icon="power-off" data-size="18"></i><span>OFF / hold</span></button>
+              <button class="btn" data-live-cmd="A" title="A - back to automatic"><i data-icon="bot" data-size="18"></i><span>AUTO</span></button>
+              <button class="btn" data-live-cmd="S" title="S - print one status line"><i data-icon="info" data-size="18"></i><span>Status</span></button>
+            </div>
+            <p class="reply" id="liveReply">Connect to the board to use these buttons.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="chart-grid">
+        <figure class="paper chart-card wide">
+          <figcaption><span><i data-icon="droplets" data-size="18"></i>Soil moisture</span>
+            <span class="seg small" id="liveWindow"><button class="seg-btn" data-win="300">5 min</button><button class="seg-btn active" data-win="1800">30 min</button><button class="seg-btn" data-win="0">All</button></span>
+          </figcaption>
+          <div class="chart-box"><canvas id="liveMoistChart"></canvas><p class="chart-empty" id="liveChartEmpty">The graph starts with the first CSV line from the board.</p></div>
+        </figure>
+        <figure class="paper chart-card">
+          <figcaption><span><i data-icon="sun" data-size="18"></i>Light level (LDR raw)</span></figcaption>
+          <div class="chart-box"><canvas id="liveLightChart"></canvas></div>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============================================================ HISTORY -->
+    <section class="tab" id="tab-history" data-tab="history" hidden>
+      <div class="tab-head">
+        <div>
+          <h2>History &amp; Export</h2>
+          <p class="lead">Open any saved log (Serial Monitor copy, test script log or "Download log" file). Lines starting with # are skipped.</p>
+        </div>
+        <div class="row gap">
+          <button class="btn" id="histSample"><i data-icon="file-text" data-size="18"></i><span>test_log.csv</span></button>
+          <button class="btn" id="histFromLive"><i data-icon="activity" data-size="18"></i><span>Current Live session</span></button>
+          <label class="btn primary"><i data-icon="file-up" data-size="18"></i><span>Open log...</span><input type="file" id="histFile" accept=".csv,.txt" hidden></label>
+        </div>
+      </div>
+      <div class="paper empty-state inline" id="histEmpty">
+        <span class="badge-circle ochre lg"><i data-icon="history" data-size="24"></i></span>
+        <h3>No log loaded</h3>
+        <p>Load <b>test_log.csv</b> (our 12-step bench test) or open your own log to see graphs and a summary you can export for the report.</p>
+      </div>
+      <div id="histBody" hidden>
+        <div class="paper summary">
+          <div class="sum-head"><h3><i data-icon="file-text" data-size="18"></i><span id="histName">Summary</span></h3>
+            <button class="btn" id="histSumCsv"><i data-icon="download" data-size="18"></i><span>Summary CSV</span></button></div>
+          <div class="sum-grid" id="histSummary"></div>
+          <p class="hint" id="histNote"></p>
+        </div>
+        <div class="paper range-card">
+          <div class="range-head">
+            <h3><i data-icon="scan-search" data-size="18"></i>Time range</h3>
+            <small id="histRangeInfo">whole log</small>
+            <label class="select-row compact">Compare moisture with <select id="histCompare" title="Overlay a second reading on the moisture graph"><option value="pump">pump events</option><option value="light">light (LDR raw)</option><option value="tank">tank level (estimate)</option><option value="none">nothing</option></select></label>
+            <button class="btn small" id="histZoomReset" title="Show the whole log again"><i data-icon="maximize-2" data-size="16"></i>Whole log</button>
+          </div>
+          <div class="brush" id="histBrush" title="Drag to choose a time range; drag the window or its edges to adjust">
+            <canvas id="histOverview"></canvas>
+            <div class="brush-win" id="histWin"><span class="h l"></span><span class="h r"></span></div>
+          </div>
+        </div>
+        <div class="chart-grid two">
+          <figure class="paper chart-card"><figcaption><span><i data-icon="droplets" data-size="18"></i>Soil moisture with thresholds</span><span class="legend" id="histLegend"></span><button class="btn small" data-png="moisture"><i data-icon="image" data-size="16"></i>PNG</button></figcaption><div class="chart-box"><canvas id="histMoist"></canvas></div></figure>
+          <figure class="paper chart-card"><figcaption><span><i data-icon="zap" data-size="18"></i>Pump events</span><button class="btn small" data-png="pump"><i data-icon="image" data-size="16"></i>PNG</button></figcaption><div class="chart-box"><canvas id="histPump"></canvas></div></figure>
+          <figure class="paper chart-card"><figcaption><span><i data-icon="sun" data-size="18"></i>Light level (LDR raw)</span><button class="btn small" data-png="light"><i data-icon="image" data-size="16"></i>PNG</button></figcaption><div class="chart-box"><canvas id="histLight"></canvas></div></figure>
+          <figure class="paper chart-card"><figcaption><span><i data-icon="glass-water" data-size="18"></i>Tank level (estimate)</span><button class="btn small" data-png="tank"><i data-icon="image" data-size="16"></i>PNG</button></figcaption><div class="chart-box"><canvas id="histTank"></canvas><p class="chart-empty" id="histTankEmpty" hidden>No tank data in this log (flow rate was not calibrated).</p></div></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ SETTINGS -->
+    <section class="tab" id="tab-settings" data-tab="settings" hidden>
+      <div class="tab-head"><div><h2>Settings</h2><p class="lead">Board settings go through the firmware's serial commands. Simulation settings only change the simulator.</p></div></div>
+      <div class="settings-grid">
+        <div class="paper panel">
+          <h3><i data-icon="cpu" data-size="18"></i>Board (Live) <span class="run-state" id="setBoardState" data-on="0"><span class="dot"></span><span class="txt">not connected</span></span></h3>
+          <p class="notice" id="setLiveNotice"><i data-icon="unplug" data-size="16"></i>Connect the board in the Live tab to change these.</p>
+          <div class="kv" id="setStatus"></div>
+          <div class="field-row">
+            <label>Tank size <span class="unit-input"><input type="number" id="setTank" min="50" max="100000" step="50" value="1000"><em>mL</em></span></label>
+            <button class="btn" data-needs-live id="btnSetTank"><i data-icon="check" data-size="16"></i>Set (K)</button>
+            <button class="btn" data-needs-live id="btnRefill"><i data-icon="glass-water" data-size="16"></i>Tank refilled (R)</button>
+          </div>
+          <div class="field-row">
+            <button class="btn" data-needs-live id="btnClock"><i data-icon="clock" data-size="16"></i>Sync clock to this laptop (T)</button>
+            <button class="btn" data-needs-live id="btnStatus"><i data-icon="info" data-size="16"></i>Read status (S)</button>
+          </div>
+          <details class="wizard expand" open>
+            <summary><h4>Flow calibration</h4><i data-icon="chevron-down" data-size="18"></i></summary>
+            <ol>
+              <li>Put an empty measuring cup under the outlet.</li>
+              <li>Run the pump for <select id="calSec" aria-label="Seconds"></select> s <button class="btn small" data-needs-live id="btnCalRun"><i data-icon="play" data-size="16"></i>Run (F)</button></li>
+              <li>Type the water you caught: <span class="unit-input"><input type="number" id="calMl" min="1" step="1" placeholder="27"><em>mL</em></span> <button class="btn small" data-needs-live id="btnCalSave"><i data-icon="check" data-size="16"></i>Save (Q)</button></li>
+            </ol>
+            <p class="reply" id="calReply">The flow rate is saved in the ESP32 and survives a restart.</p>
+          </details>
+          <details class="expand" open>
+            <summary><h4>Control thresholds <small id="thrSource">from the firmware source (read-only)</small></h4><i data-icon="chevron-down" data-size="18"></i></summary>
+            <div class="kv" id="setThresholds"></div>
+          </details>
+        </div>
+
+        <div class="paper panel">
+          <h3><i data-icon="flask-conical" data-size="18"></i>Simulation <span class="source-badge sim small">SIMULATION</span></h3>
+          <div class="form-grid" id="simForm"></div>
+          <div class="row gap"><button class="btn primary" id="simApply"><i data-icon="check" data-size="16"></i>Apply</button><button class="btn" id="simDefaults"><i data-icon="rotate-ccw" data-size="16"></i>Firmware defaults</button></div>
+          <p class="reply" id="simFormMsg"></p>
+        </div>
+
+        <div class="paper panel">
+          <h3><i data-icon="eye" data-size="18"></i>Display</h3>
+          <label class="select-row">LDR reading <select id="ldrDir"><option value="darker">higher raw value = darker</option><option value="brighter">higher raw value = brighter</option></select></label>
+          <p class="hint">Check once on the bench: cover the LDR with your hand and watch light_raw. If it goes up, keep "darker".</p>
+          <label class="select-row">3D quality <select id="quality"><option value="auto">Automatic (lighter if slow)</option><option value="high">High</option><option value="medium">Medium</option><option value="low">Light</option></select></label>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ EVENTS -->
+    <section class="tab" id="tab-events" data-tab="events" hidden>
+      <div class="tab-head"><div><h2>Events &amp; Alerts</h2><p class="lead">Everything the system did, newest first. Each entry is tagged with its source.</p></div>
+        <button class="btn" id="evClear"><i data-icon="trash-2" data-size="18"></i><span>Clear</span></button></div>
+      <div class="events-grid">
+        <div class="paper panel">
+          <div class="filters" id="evFilters"></div>
+          <ol class="timeline" id="evList"></ol>
+          <p class="hint center" id="evEmpty">No events yet. Start the simulator, connect the board, or replay a log.</p>
+        </div>
+        <div class="paper panel">
+          <h3><i data-icon="triangle-alert" data-size="18"></i>Alerts</h3>
+          <ul class="alert-list" id="alertList"></ul>
+          <p class="hint" id="alertEmpty">No alerts. The dashboard warns about: tank low, pump ON longer than 5 s, moisture suddenly dropping to 0 % (probe out of soil or loose wire), and lost connection.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ HOW IT WORKS -->
+    <section class="tab" id="tab-how" data-tab="how" hidden>
+      <div class="tab-head"><div><h2>How it works</h2><p class="lead">A closed feedback loop: measure the soil, decide, water, measure again.</p></div></div>
+      <div id="howBody"></div>
+    </section>
+  </main>
+
+  <div class="present" id="present" hidden role="dialog" aria-label="Presentation mode">
+    <div class="present-stage"><div class="twin-host" id="presentTwin"></div></div>
+    <div class="present-top glass">
+      <span class="badge-circle sage"><i data-icon="sprout" data-size="20"></i></span>
+      <div class="present-title"><b>Smart Irrigation</b><span id="presentSrc">SIMULATION</span></div>
+      <div class="present-state" id="presentState">--</div>
+      <button class="btn ghost" id="presentExit" title="Leave presentation mode (Esc)"><i data-icon="x" data-size="18"></i><span>Exit (Esc)</span></button>
+    </div>
+    <div class="present-cards glass" id="presentCards"></div>
+  </div>
+
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+  <div class="tip" id="uiTip" role="tooltip" hidden></div>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

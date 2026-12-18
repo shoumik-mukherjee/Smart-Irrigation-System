@@ -1,0 +1,70 @@
+/* Design tokens - light earthy palette from dashboard_ref_style.png */
+@font-face { font-family: "Fraunces"; font-weight: 500; font-display: swap; src: url("../vendor/fonts/fraunces-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "Fraunces"; font-weight: 600; font-display: swap; src: url("../vendor/fonts/fraunces-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Fraunces"; font-weight: 700; font-display: swap; src: url("../vendor/fonts/fraunces-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "Figtree"; font-weight: 400; font-display: swap; src: url("../vendor/fonts/figtree-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Figtree"; font-weight: 500; font-display: swap; src: url("../vendor/fonts/figtree-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "Figtree"; font-weight: 600; font-display: swap; src: url("../vendor/fonts/figtree-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Figtree"; font-weight: 700; font-display: swap; src: url("../vendor/fonts/figtree-latin-700-normal.woff2") format("woff2"); }
+
+:root {
+  /* paper + ink */
+  --paper: #fbf8f0;
+  --paper-2: #f3eddf;
+  --paper-3: #e9e1cd;
+  --ground: #dfe5d3;
+  --ink: #26332b;
+  --ink-2: #4a584e;
+  --muted: #6d786c;
+  --line: rgba(52, 76, 58, 0.14);
+
+  /* greens */
+  --sage-900: #2f4a3a;
+  --sage-800: #3a5a45;
+  --sage-700: #4f7457;
+  --sage-500: #7d9a78;
+  --sage-300: #b7c7ad;
+  --sage-200: #d3ddc8;
+  --leaf: #5e8c3a;
+  --leaf-light: #9dbb6a;
+
+  /* earth */
+  --terracotta: #c2673f;
+  --terracotta-d: #9c4b2b;
+  --ochre: #c99b45;
+  --ochre-light: #ecd9a8;
+  --bark: #7a5a3c;
+  --slate: #3e5662;
+  --teal: #2f6f63;
+
+  /* water - used ONLY for water */
+  --water: #3c8dbc;
+  --water-d: #2a6f99;
+  --water-light: #d6eaf5;
+
+  --danger: #b4452c;
+
+  /* type */
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Figtree", system-ui, "Segoe UI", sans-serif;
+  --fs-xs: 0.75rem;
+  --fs-sm: 0.8125rem;
+  --fs-md: 0.9375rem;
+  --fs-lg: 1.125rem;
+  --fs-xl: 1.5rem;
+  --fs-2xl: clamp(1.6rem, 1.2rem + 1vw, 2.1rem);
+
+  /* spacing scale (4 px base) */
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px;
+
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-lg: 18px;
+
+  /* paper-cut depth */
+  --shadow-1: 0 1px 0 rgba(255, 255, 255, 0.7) inset, 0 1px 2px rgba(38, 51, 43, 0.12), 0 4px 10px -6px rgba(38, 60, 43, 0.28);
+  --shadow-2: 0 1px 0 rgba(255, 255, 255, 0.75) inset, 0 1px 2px rgba(38, 51, 43, 0.12), 0 10px 22px -12px rgba(38, 60, 43, 0.42);
+
+  --ease: cubic-bezier(0.22, 0.8, 0.3, 1);
+  --head-h: 76px;
+}
