@@ -8,6 +8,7 @@ import { rowToCsv } from '../csv.js';
 const TICK_MS = 50;          // firmware loops much faster; run stops are clamped to the exact limit
 const SENSOR_MS = 200;       // SENSOR_PERIOD_MS
 const LOG_MS = 1000;         // LOG_PERIOD_MS
+const LIMIT_EPS_MS = 0.001;   // float rounding can leave a run a hair short of its limit; without this advance() could never finish
 
 export const SIM_DEFAULTS = {
   on: FW.on, off: FW.off, maxPumpMs: FW.maxPumpMs, soakS: FW.soakS,
@@ -122,7 +123,7 @@ export class Simulator {
       }
       let reason = null;
       if (this.flowCalibrated() && this.tankLeft <= this.reserveMl()) reason = 'tank reserve reached';
-      else if (ms >= this.runLimitMs) reason = this.runKind === 'test' ? 'F test done' : 'per-watering limit';
+      else if (ms >= this.runLimitMs - LIMIT_EPS_MS) reason = this.runKind === 'test' ? 'F test done' : 'per-watering limit';
       else if (this.runKind === 'auto' && this.sensorPct > this.cfg.off) reason = `moisture > ${this.cfg.off}%`;
       else if (this.runKind === 'auto' && this.inBlockedWindow()) reason = '12:00-14:00 no-watering window';
       if (reason) this.afterRun(this.stopRun(reason));
