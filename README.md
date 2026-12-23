@@ -41,7 +41,7 @@ GPIO4 and GPIO15 are ADC2 pins, which cannot be read while Wi-Fi is on, so the f
 - Serial commands (115200 baud): `M,ON` (one manual watering, still limited), `M,OFF` (hold OFF), `A` (automatic), `S` (status), `T` (clock), `F`/`Q` (flow calibration), `K` (tank size), `R` (refilled).
 - States: `IDLE`, `WATERING`, `SOAKING`, `BLOCKED_TIME`, `TANK_LOW`.
 
-**Water volumes are estimates.** There is no flow sensor. The flow rate was measured with a cup (9.00 mL/s), so one 3 s watering is about 27 mL.
+**Water volumes are estimates.** There is no flow sensor. The flow rate is estimated (9.00 mL/s, from about 27 mL in a timed 3 s run), so one 3 s watering is about 27 mL.
 
 Full details: [FIRMWARE_README.md](FIRMWARE_README.md).
 

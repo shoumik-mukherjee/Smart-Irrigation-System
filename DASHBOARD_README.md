@@ -48,7 +48,7 @@ cracks on the soil, and a pulse on the probe and ESP32 for each new reading. It 
 the browser tab is hidden or the view is scrolled away.
 
 **Water volumes are estimates.** There is no flow sensor: volume = calibrated flow rate (9.00 mL/s,
-measured with a cup) x pump ON time.
+estimated from a timed 3 s run) x pump ON time.
 
 ## Files
 

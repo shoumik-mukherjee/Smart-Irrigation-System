@@ -232,7 +232,7 @@ export function initHow(app) {
       <h3>${app.icon('ban', 18)}No automatic watering 12:00-14:00</h3>
       <p>Watering in the midday heat wastes water to evaporation. The clock comes from the laptop (T,HH:MM:SS); until it is set the block is ignored.</p>
       ${dayTimeline()}
-      <div class="callout">${app.icon('droplets', 20)}<span><b>Water volume is estimated, not measured.</b> There is no flow sensor: volume = measured flow rate (${FW.flowMlS.toFixed(2)} mL/s, from a timed cup test) x pump ON time. One ${FW.maxPumpMs / 1000} s watering is about ${(FW.flowMlS * FW.maxPumpMs / 1000).toFixed(0)} mL.</span></div>
+      <div class="callout">${app.icon('droplets', 20)}<span><b>Water volume is estimated, not measured.</b> There is no flow sensor: volume = estimated flow rate (${FW.flowMlS.toFixed(2)} mL/s, from a timed 3 s run) x pump ON time. One ${FW.maxPumpMs / 1000} s watering is about ${(FW.flowMlS * FW.maxPumpMs / 1000).toFixed(0)} mL.</span></div>
     </section>
   </div>`;
 
