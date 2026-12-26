@@ -21,7 +21,7 @@ export const FW = {
   blockStart: 12 * 3600,  // no-watering window 12:00:00 <= t < 14:00:00
   blockEnd: 14 * 3600,
   tankMl: 1000,           // DEFAULT_TANK_ML
-  flowMlS: 9.0,           // measured with F,3 / Q,27 on our pump
+  flowMlS: 9.0,           // estimated with F,3 / Q,27 on our pump
   soilRawDry: 4095,
   soilRawWet: 850,
   fTestMin: 1,

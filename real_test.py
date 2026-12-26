@@ -550,7 +550,7 @@ def write_report():
         auto = [(t, r) for t, r in rows
                 if rep["auto_t0"] and t >= rep["auto_t0"] and (rep["auto_t1"] is None or t <= rep["auto_t1"])]
     L = ["REAL-LIFE PLANT POT TEST - REPORT", "=" * 90,
-         "NOTE: all water volumes are ESTIMATES = pump ON time x measured flow rate.",
+         "NOTE: all water volumes are ESTIMATES = pump ON time x estimated flow rate.",
          "      There is no flow sensor.", "",
          f"Start time            : {rep['start']}",
          f"End time              : {rep['end']}",

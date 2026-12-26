@@ -5,7 +5,7 @@ Board: **ESP32 DevKit V1 (30-pin)**. In Arduino IDE, select **"ESP32 Dev Module"
 
 > **Water volume is estimated, not measured.** There is no flow sensor. Every volume
 > (`water_round_ml`, `water_total_ml`, `tank_left_ml`) is calculated as
-> **pump run time × measured flow rate**, where you measure the flow rate once with the
+> **pump run time × estimated flow rate**, where you measure the flow rate once with the
 > `F` and `Q` commands. If the tank level, tubing or pump voltage changes, calibrate again.
 
 ---

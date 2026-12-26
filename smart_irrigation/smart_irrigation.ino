@@ -10,7 +10,7 @@
   GPIO4 and GPIO15 are ADC2 pins. ADC2 cannot be read while Wi-Fi is running,
   so this firmware never uses Wi-Fi or Bluetooth.
 
-  Water volume is ESTIMATED as (pump run time x measured flow rate).
+  Water volume is ESTIMATED as (pump run time x estimated flow rate).
   There is no flow sensor.
 
   Serial 115200 baud. Every non-CSV line starts with '#'.
